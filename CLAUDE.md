@@ -14,11 +14,18 @@ Paystack (paystack.com): a payment service provider for online and in-person pay
   - `icp.md`: five-layer ICP (firmographic, technographic, intent signals, persona, engagement readiness), seven ranked segments, non-fits and open questions.
   - `personas.md`: champion, economic buyer and influencer personas.
   - `signal-matrix.md`: segments x personas angles, scored buying signals, build-first list and workflow tracker (v1, work in progress).
-- `context/positioning/`: positioning, category and competitive differentiation. Read before writing anything that compares or pitches. (Empty.)
-- `context/messaging/`: approved messaging, value props and proof points. Read before writing any copy. (Empty; `facts.md` still to be created.)
-- `context/brand-kit/`: voice, tone, visual and naming guidelines. Read before producing any customer-facing asset. (Empty.)
+- `context/positioning/`: positioning, category and competitive differentiation. Read before writing anything that compares or pitches.
+  - `value-proposition.md`: job to be done, pain, gain and proof per persona.
+  - `positioning.md`: category, target customer, alternatives, unique value, proof, positioning statement.
+  - `competitors.md`: competitor table, where Paystack wins and loses, objection responses.
+- `context/messaging/`: approved messaging, value props and proof points. Read before writing any copy.
+  - `messaging.md`: core message, four pillars with proof, persona angles, words to use and avoid.
+  - `facts.md`: still to be created (needed before `/campaign-copy`).
+- `context/brand-kit/`: voice, tone, visual and naming guidelines. Read before producing any customer-facing asset.
+  - `brand.md`: tone of voice and key phrases from Paystack's own copy (visual identity not found).
 - `context/docs/`: system and research documents.
   - `gtm-system.md`: end-to-end outbound GTM system design (v1), with tools, decisions and open items.
+  - `case-studies.md`: every customer story found, with size, industry, problem, result, quote and source.
   - `research/`: raw research and sourced company facts. Read when you need a fact and its source.
     - `company.md`: products, pricing, markets, funding, team, leadership.
     - `customers.md`: named customers, industries, case studies, testimonials.
@@ -42,6 +49,7 @@ Paystack (paystack.com): a payment service provider for online and in-person pay
 - `knowledge-base/learnings/`: what worked and what did not. Read before planning a new campaign. (Empty.)
 - `meetings/`: meeting notes and decisions. Read when you need recent context or decisions. (Empty.)
 - `output/campaigns/`: finished campaign deliverables, one folder per workflow (`<slug>/workflow-spec.md`). Write here; read to reuse past work.
+  - `campaign-strategy.md`: 19 ranked outbound campaign ideas with mother intent, signal, angle, volume band, difficulty and Tier.
   - `W1/workflow-spec.md`: W1 Recently funded Nigerian fintechs. Full structure drafted; awaiting owner approval; copy pending.
 - `tools/`: local tools, each with a README. Read a tool's README before running it.
   - `rex/`: drives Clay locally.
