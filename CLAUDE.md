@@ -41,15 +41,18 @@ Paystack (paystack.com): a payment service provider for online and in-person pay
   - `clay/prompts.md`: Clay AI column prompt patterns.
 - `knowledge-base/learnings/`: what worked and what did not. Read before planning a new campaign. (Empty.)
 - `meetings/`: meeting notes and decisions. Read when you need recent context or decisions. (Empty.)
-- `output/campaigns/`: finished campaign deliverables, one folder per workflow (`<slug>/workflow-spec.md`). Write here; read to reuse past work. (Empty; W1 spec in progress.)
+- `output/campaigns/`: finished campaign deliverables, one folder per workflow (`<slug>/workflow-spec.md`). Write here; read to reuse past work.
+  - `W1/workflow-spec.md`: W1 Recently funded Nigerian fintechs. Full structure drafted; awaiting owner approval; copy pending.
 - `tools/`: local tools, each with a README. Read a tool's README before running it.
   - `rex/`: drives Clay locally.
   - `crawl4ai/`: crawls web pages into Markdown.
   - `agent-browser/`: browser automation.
 - `weekly-priorities/`: one file per ISO week (YYYY-Www.md). Read at the start of every session.
-  - `2026-W46.md`: current week.
+  - `2026-W46.md`: week of 9 to 15 Nov 2026.
+  - `2026-W49.md`: current week.
 - `work-log/`: one log per ISO week, same name as the priorities file. Append to it after every change.
-  - `2026-W46.md`: current week.
+  - `2026-W46.md`: week of 9 to 15 Nov 2026.
+  - `2026-W49.md`: current week.
 
 ### Skills
 - Research to copy, in order: `/campaign-strategy`, `/signal-matrix`, `/build-workflow-spec`, `/campaign-copy`.
