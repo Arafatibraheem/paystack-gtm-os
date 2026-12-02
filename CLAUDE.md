@@ -83,3 +83,4 @@ Paystack (paystack.com): a payment service provider for online and in-person pay
 - Clay: list building, enrichment and AI research columns. Driven locally through `tools/rex`.
 - HubSpot: CRM, the system of record for contacts, companies and deals.
 - n8n: workflow automation connecting the GTM stack.
+- Notion: read-only mirror of `context/` and `output/` (raw research skipped) at https://app.notion.com/p/42a07844947b81b59506c995e55badfe. One page per file; GitHub stays the source of truth. Re-publish a page after its file changes.
