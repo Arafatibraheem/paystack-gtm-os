@@ -1,6 +1,6 @@
 # W1: Recently funded Nigerian fintechs
 
-**Status:** STRUCTURE-APPROVED 2026-12-02 · copy pending
+**Status:** STRUCTURE-APPROVED 2026-12-02 · E1 approved 2026-12-02 · E2, E3, LinkedIn pending
 
 Built with `/build-workflow-spec`. Inputs: [signal-matrix.md](../../../context/icp/signal-matrix.md) (signal U1, tracker row W1), [icp.md](../../../context/icp/icp.md) (segment 1), [personas.md](../../../context/icp/personas.md), [gtm-system.md](../../../context/docs/gtm-system.md), [research/](../../../context/docs/research/).
 
@@ -158,3 +158,67 @@ Catalog match: "Companies fundraising" ([workflow-anatomy.md](../../../knowledge
 2. Email sequencer and LinkedIn tool not chosen (gtm-system.md open decisions).
 3. Confirm the Renmoney quote on paystack.com/wall-of-love before cell A uses it.
 4. Confirm monthly volume with the first Clay run.
+
+---
+
+## Copy
+
+Written with `/campaign-copy`. Facts: [facts.md](../../../context/messaging/facts.md) F1 to F6 only (approved 2026-12-02). No customer names (PiggyVest and Renmoney pending). Sender resolved by the sequencer as `{{sender_signature}}`. Closing questions proposed by Claude, approved with Email 1.
+
+### Email 1 (day 0, new thread) · APPROVED 2026-12-02
+
+**Subject:** `{{{company_name}} + payments|payments at {{company_name}}|{{company_name}} payments question}`
+
+```
+{{first_name}},
+
+{{e1l1}}
+
+{{e1l2}}
+
+{{e1l3}}
+
+{{e1cta}}
+
+{{sender_signature}}
+```
+
+**e1l1: funding line** (exhaustive, no fallback)
+
+| Condition | Line |
+|---|---|
+| `this_month` + type + amount | {{company_name}} announced a {{round_amount_usd}} {{round_type}} this month. |
+| `this_month` + type, no amount | {{company_name}} announced its {{round_type}} this month. |
+| `this_month`, no type + amount | {{company_name}} announced {{round_amount_usd}} in new funding this month. |
+| `this_month`, no type, no amount | {{company_name}} announced a new funding round this month. |
+| `recent` + type + amount | {{company_name}} announced a {{round_amount_usd}} {{round_type}} in recent months. |
+| `recent` + type, no amount | {{company_name}}'s {{round_type}} came out in recent months. |
+| `recent`, no type + amount | {{company_name}} announced {{round_amount_usd}} in funding in recent months. |
+| `recent`, no type, no amount | {{company_name}} announced a funding round in recent months. |
+
+`round_type` display: `pre_seed` = "pre-seed round", `seed` = "seed round", `series_a` = "Series A", `series_b` = "Series B", `debt` = "debt facility", `grant` = "grant". `series_c_plus` and `unknown` use the "no type" lines.
+
+**e1l2: situation guess** (exhaustive over send cells)
+
+| Cell | Line |
+|---|---|
+| A. Lending | My guess is a good part of it goes into new loans, which means more repayments to collect every month. |
+| B. Savings | Probably the push now is more savers, and with them a lot more deposits coming in. |
+| C. Investment | Could be off, but I'd expect more users funding wallets now and cashing out later. |
+
+**e1l3: value prop**
+
+| Cell | Line | Fact |
+|---|---|---|
+| A. Lending | Paystack's Direct Debit charges your borrowers' bank accounts directly. | F3 |
+| B. Savings | On Paystack, Dedicated Virtual Accounts cost 1% per transaction, capped at NGN 300, so the fee stops growing as deposits get bigger. | F1 |
+| C. Investment | Paystack covers both sides: Dedicated Virtual Accounts for money in, single and bulk payouts through the Transfers API for money out. | F1, F4 |
+
+**e1cta: closing question**
+
+| Cell | Line |
+|---|---|
+| A. Lending | How are you collecting repayments today? |
+| B. Savings | How are deposits coming in today? |
+| C. Investment | How are you handling deposits and withdrawals today? |
+

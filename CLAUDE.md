@@ -20,7 +20,7 @@ Paystack (paystack.com): a payment service provider for online and in-person pay
   - `competitors.md`: competitor table, where Paystack wins and loses, objection responses.
 - `context/messaging/`: approved messaging, value props and proof points. Read before writing any copy.
   - `messaging.md`: core message, four pillars with proof, persona angles, words to use and avoid.
-  - `facts.md`: still to be created (needed before `/campaign-copy`).
+  - `facts.md`: authorized names, claims and bans for copy (draft, awaiting owner approval).
 - `context/brand-kit/`: voice, tone, visual and naming guidelines. Read before producing any customer-facing asset.
   - `brand.md`: tone of voice and key phrases from Paystack's own copy (visual identity not found).
 - `context/docs/`: system and research documents.
