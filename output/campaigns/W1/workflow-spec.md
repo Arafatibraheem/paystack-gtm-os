@@ -1,6 +1,6 @@
 # W1: Recently funded Nigerian fintechs
 
-**Status:** STRUCTURE-APPROVED 2026-12-02 · E1 approved 2026-12-02 · E2, E3, LinkedIn pending
+**Status:** COPY-APPROVED 2026-12-02
 
 Built with `/build-workflow-spec`. Inputs: [signal-matrix.md](../../../context/icp/signal-matrix.md) (signal U1, tracker row W1), [icp.md](../../../context/icp/icp.md) (segment 1), [personas.md](../../../context/icp/personas.md), [gtm-system.md](../../../context/docs/gtm-system.md), [research/](../../../context/docs/research/).
 
@@ -221,4 +221,89 @@ Written with `/campaign-copy`. Facts: [facts.md](../../../context/messaging/fact
 | A. Lending | How are you collecting repayments today? |
 | B. Savings | How are deposits coming in today? |
 | C. Investment | How are you handling deposits and withdrawals today? |
+
+### Email 2 (day 3 to 4, same thread) · APPROVED 2026-12-02
+
+Static for all cells (F2 applies to every local Nigerian payment). New value vs Email 1: F2 and F5.
+
+**Subject:** `Re:` + Email 1 subject
+
+```
+{{first_name}},
+
+{A quick note on cost|One more thing on cost|On cost}: all local transaction fees on Paystack are capped at NGN 2,000.
+
+{Paystack only makes money when you do.|That's the model: Paystack only makes money when you do.}
+
+{Worth comparing against what {{company_name}} pays now?|Would it help to compare that with your current fees?}
+
+{{sender_signature}}
+```
+
+### Email 3 (day 7 to 10, same thread) · APPROVED 2026-12-02
+
+Static for all cells. Close-out and referral ask. New value: F6.
+
+**Subject:** `Re:` + Email 1 subject
+
+```
+{{first_name}},
+
+{Last note from me on this.|This is my last note on this.}
+
+{Paystack is owned by Stripe, if that's useful context for whoever handles payments.|For whoever handles payments there: Paystack is owned by Stripe.}
+
+{Is that you, or someone else at {{company_name}}?|Should I be talking to someone else at {{company_name}}?}
+
+{{sender_signature}}
+```
+
+### LinkedIn · APPROVED 2026-12-02
+
+**Connection request:** empty, no note. Day 1 to 2 after Email 1.
+
+**DM 1** (1 to 2 days after accept; dynamic by cell, no spintax)
+
+| Cell | DM 1 |
+|---|---|
+| A. Lending | {{first_name}}, with the new round, any plans to grow the loan book in the next few months? |
+| B. Savings | {{first_name}}, with the new round, is the focus more on new savers or on getting existing ones to save more? |
+| C. Investment | {{first_name}}, with the new round, is the focus more on new users or new investment products? |
+
+**DM 2** (3 to 5 days after DM 1; static, all cells)
+
+```
+Asking because that usually means more money moving in and out.
+
+{All local transaction fees on Paystack are capped at NGN 2,000, and Paystack only makes money when you do.|All local transaction fees on Paystack are capped at NGN 2,000.}
+
+{Happy to share how it would fit {{company_name}}, if useful.|Glad to walk through it for {{company_name}} if that helps.}
+```
+
+No DM 3. A reply on either channel pauses the other (gtm-system.md step 8).
+
+### Sample: Email 1 as a prospect receives it
+
+Cell B (savings), round announced this month, type known, amount not disclosed. Variables left as tags; the data tool fills them per lead.
+
+> **Subject:** payments at {{company_name}}
+>
+> {{first_name}},
+>
+> {{company_name}} announced its {{round_type}} this month.
+>
+> Probably the push now is more savers, and with them a lot more deposits coming in.
+>
+> On Paystack, Dedicated Virtual Accounts cost 1% per transaction, capped at NGN 300, so the fee stops growing as deposits get bigger.
+>
+> How are deposits coming in today?
+>
+> {{sender_signature}}
+
+### Before launch
+
+- Fill sender identity in facts.md (`{{sender_signature}}`).
+- Optional: approve PiggyVest and Renmoney in facts.md to add a matched social-proof line (cells B and A).
+- Run `/campaign-qa` and `/inbox-placement-test`, then owner approves the send (CLAUDE.md: ask before sending).
+- Final manual read against copy-iron-laws.md.
 
