@@ -50,7 +50,7 @@ Paystack (paystack.com): a payment service provider for online and in-person pay
 - `meetings/`: meeting notes and decisions. Read when you need recent context or decisions. (Empty.)
 - `output/campaigns/`: finished campaign deliverables, one folder per workflow (`<slug>/workflow-spec.md`). Write here; read to reuse past work.
   - `campaign-strategy.md`: 19 ranked outbound campaign ideas with mother intent, signal, angle, volume band, difficulty and Tier.
-  - `W1/workflow-spec.md`: W1 Recently funded Nigerian fintechs. Full structure drafted; awaiting owner approval; copy pending.
+  - `W1/workflow-spec.md`: W1 Recently funded Nigerian fintechs. Structure approved 2026-12-02; copy pending.
 - `tools/`: local tools, each with a README. Read a tool's README before running it.
   - `rex/`: drives Clay locally.
   - `crawl4ai/`: crawls web pages into Markdown.

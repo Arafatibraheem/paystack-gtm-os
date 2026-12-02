@@ -1,8 +1,6 @@
 # W1: Recently funded Nigerian fintechs
 
-**Status:** DRAFT 2026-12-01 · structure awaiting owner approval (sections 1 to 4 drafted 2026-11-13, sections 5 to 7 drafted 2026-12-01) · copy pending
-
-When the owner approves, this line changes to `STRUCTURE-APPROVED YYYY-MM-DD · copy pending` and `/campaign-copy` can run.
+**Status:** STRUCTURE-APPROVED 2026-12-02 · copy pending
 
 Built with `/build-workflow-spec`. Inputs: [signal-matrix.md](../../../context/icp/signal-matrix.md) (signal U1, tracker row W1), [icp.md](../../../context/icp/icp.md) (segment 1), [personas.md](../../../context/icp/personas.md), [gtm-system.md](../../../context/docs/gtm-system.md), [research/](../../../context/docs/research/).
 
@@ -59,7 +57,7 @@ Catalog match: "Companies fundraising" ([workflow-anatomy.md](../../../knowledge
 | # | Signal | Role | How it's read | Output |
 |---|---|---|---|---|
 | 1 | Funded recently | **trigger** | Boolean: today minus announced date is 90 days or less | `funded_recently` = true / false |
-| 2 | Business model | **router** | Claygent on the homepage plus the Crunchbase description. Output is exactly one of four values, no free text: `lending` (loans to consumers or businesses), `savings` (customers deposit money to save), `investment` (customers deposit money to invest), `other` | `fintech_model` |
+| 2 | Business model | **router** | Claygent on the homepage plus the Crunchbase description. Output is exactly one of four values, no free text: `lending` (loans to consumers or businesses), `savings` (customers deposit money to save), `investment` (customers deposit money to invest), `other`. Tie-break when a company does more than one: the model named in the homepage headline wins; if unclear, order is `lending` > `savings` > `investment` | `fintech_model` |
 | 3 | Round type | **context-clause** | Crunchbase round type mapped to one of: `pre_seed`, `seed`, `series_a`, `series_b`, `series_c_plus`, `debt`, `grant`, `unknown` | `round_type` |
 | 4 | Amount disclosed | **context-clause** | Boolean: amount raised is not empty. If true, the USD amount passes through as written, never rounded or estimated | `amount_disclosed`, `round_amount_usd` |
 | 5 | Days since round | **context-clause** | Count in fixed clusters: 0 to 30 days = `this_month`; 31 to 90 days = `recent` | `round_recency` |
@@ -79,7 +77,7 @@ Catalog match: "Companies fundraising" ([workflow-anatomy.md](../../../knowledge
 | Cell | Deterministic read | What it tells us (inferred situation) | The angle it earns |
 |---|---|---|---|
 | A. Lending | `funded_recently` = true AND `fintech_model` = `lending` | A lender that just raised is putting new money into loans. More loans out means more repayments to collect each month (INFERRED). | **Collecting repayments as the loan book grows.** Direct Debit charges the borrower's bank account directly, built with NIBSS ([company.md](../../../context/docs/research/company.md)). Peer proof: Renmoney credited Paystack with a rise in loan collections ([customers.md](../../../context/docs/research/customers.md), paraphrase, unverified until checked on the Wall of Love). |
-| B. Savings | `funded_recently` = true AND `fintech_model` = `savings` | A savings app that just raised is pushing to grow users. More users means more deposits coming in, many of them recurring (INFERRED). | **Deposit costs that stay capped as deposits grow.** Dedicated Virtual Accounts are 1% capped at NGN 300; Direct Debit covers scheduled saving ([company.md](../../../context/docs/research/company.md)). Peer proof: PiggyVest is a named Paystack customer ([customers.md](../../../context/docs/research/customers.md)). |
+| B. Savings | `funded_recently` = true AND `fintech_model` = `savings` | A savings app that just raised is pushing to grow users. More users means more deposits coming in, many of them recurring (INFERRED). | **Deposit costs that stay capped as deposits grow.** Dedicated Virtual Accounts are 1% capped at NGN 300; Direct Debit for scheduled saving (INFERRED: research says only that Direct Debit charges customers' bank accounts) ([company.md](../../../context/docs/research/company.md)). Peer proof: PiggyVest is a named Paystack customer ([customers.md](../../../context/docs/research/customers.md)). |
 | C. Investment | `funded_recently` = true AND `fintech_model` = `investment` | An investment app that just raised is growing users who fund wallets and later withdraw. Money moves in both directions (INFERRED). | **Money in and money out on one API.** Dedicated Virtual Accounts for funding wallets, Transfers for single and bulk payouts ([company.md](../../../context/docs/research/company.md)). Transfer pricing is Not found in research: copy may not quote a payout fee. No named investment-app customer in research: no peer proof in this cell. |
 | D. Other | `fintech_model` = `other` | Not a lending, savings or investment app. Outside segment 1. | **No send.** Row stops at the fit check and is counted in the weekly loop as an ICP gap (gtm-system.md step 4). |
 
@@ -152,12 +150,11 @@ Catalog match: "Companies fundraising" ([workflow-anatomy.md](../../../knowledge
 - [x] Variables contract mapped to source fields
 - [x] Engine/ICP markers on every section
 - [x] Cadence & channel declared
-- [ ] **Owner approval of the structure** (sections 1 to 4, then section 5)
+- [x] Owner approval of the structure: signals table and angle matrix approved 2026-12-02, with the tie-break rule and the cell B INFERRED flag added
 
 ## Open items for this workflow
 
-1. Owner decisions: one router only; the 90-day window; founder first with CTO fallback; the four angles in section 5.
-2. Suppression window length (gtm-system.md open decision).
-3. Email sequencer and LinkedIn tool not chosen (gtm-system.md open decisions).
-4. Confirm the Renmoney quote on paystack.com/wall-of-love before cell A uses it.
-5. Confirm monthly volume with the first Clay run.
+1. Suppression window length (gtm-system.md open decision).
+2. Email sequencer and LinkedIn tool not chosen (gtm-system.md open decisions).
+3. Confirm the Renmoney quote on paystack.com/wall-of-love before cell A uses it.
+4. Confirm monthly volume with the first Clay run.
