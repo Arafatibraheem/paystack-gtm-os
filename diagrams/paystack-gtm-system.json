@@ -1,0 +1,72 @@
+{
+  "title": "Paystack: outbound GTM system",
+  "subtitle": "Drawn from context/docs/gtm-system.md (design v1, not live). Row 1 reads left to right, row 2 right to left, row 3 left to right.",
+  "rows": [
+    {
+      "title": "Find and qualify accounts",
+      "direction": "ltr",
+      "columns": ["1A", "1B", "1C", "1D", "1E", "1F", "1G"]
+    },
+    {
+      "title": "Find people, emails and send",
+      "direction": "rtl",
+      "columns": ["2A", "2B", "2C", "2D", ["2E", "2F"], "2G"]
+    },
+    {
+      "title": "Replies, CRM and learning",
+      "direction": "ltr",
+      "columns": ["3A", ["r1", "r2", "r3", "r4", "r5"], ["a1", "a2", "a3", "a4", "a5"], "3B", "3C"]
+    }
+  ],
+  "nodes": {
+    "1A": {"kind": "start", "title": "Context OS", "sub": "ICP, personas, signals, approved specs and facts", "tools": ["claude_code", "github"], "w": 300},
+    "1B": {"kind": "step", "title": "Buying signals", "sub": ["W1 new funding (2 weeks)", "W2 new Shopify / Woo store (monthly)", "W3 market-entry hiring (weekly)", "W4 Lagos betting licence (monthly)"], "tools": ["clay", "n8n"]},
+    "1C": {"kind": "step", "title": "Find companies", "sub": "Clean domain is the one key", "tools": ["clay"]},
+    "1D": {"kind": "decision", "title": "Already known?"},
+    "sup": {"kind": "exit", "title": "Suppress", "sub": "Paystack user, customer or open deal", "below": "1D"},
+    "1E": {"kind": "step", "title": "Enrich", "sub": "Country, industry, funding, payment tech, licences", "tools": ["clay"]},
+    "1F": {"kind": "decision", "title": "ICP fit?"},
+    "dq": {"kind": "exit", "title": "Disqualify or nurture", "sub": "Non-fit, competitor, Egypt or Rwanda only", "below": "1F"},
+    "1G": {"kind": "step", "title": "Route by segment", "sub": ["1 NG fintech", "2 NG enterprise", "3 NG betting", "4 Shopify / Woo", "5 Kenya", "6 International", "7 Education"], "tools": ["clay"]},
+    "2A": {"kind": "step", "title": "Find people", "sub": "Champion, economic buyer, influencer; max 3 per company", "tools": ["clay"]},
+    "2B": {"kind": "decision", "title": "Person found?"},
+    "nc": {"kind": "exit", "title": "No-contact list", "sub": "Reviewed weekly", "below": "2B"},
+    "2C": {"kind": "step", "title": "Find emails", "sub": "Prospeo, Icypeas, LeadMagic, Findymail, then Bounceban", "tools": ["clay"]},
+    "2D": {"kind": "decision", "title": "Valid email?"},
+    "2E": {"kind": "branch", "title": "Email + LinkedIn", "sub": "Valid email", "h": 90},
+    "2F": {"kind": "branch", "title": "LinkedIn only", "sub": "No valid email, URL found", "h": 90},
+    "drop": {"kind": "exit", "title": "Drop", "sub": "No email, no LinkedIn", "below": "2D"},
+    "2G": {"kind": "step", "title": "Sequence", "sub": ["Emails day 0, 3 to 4, 7 to 10", "Empty connection request", "2 DMs, no third", "Reply on one channel pauses the other"], "tools": ["Sequencer (OPEN)", "LinkedIn tool (OPEN)"]},
+    "3A": {"kind": "step", "title": "Sort replies", "sub": "AI tags the reply, human checks the unclear ones", "tools": ["n8n"]},
+    "r1": {"kind": "branch", "title": "Positive", "h": 80},
+    "r2": {"kind": "branch", "title": "Referral", "h": 80},
+    "r3": {"kind": "branch", "title": "Not now", "h": 80},
+    "r4": {"kind": "branch", "title": "Objection", "h": 80},
+    "r5": {"kind": "branch", "title": "No or unsubscribe", "h": 80},
+    "a1": {"kind": "step", "title": "Create deal, book in 1 day", "w": 300, "h": 80, "tools": ["hubspot"]},
+    "a2": {"kind": "step", "title": "Add contact, new sequence", "w": 300, "h": 80, "tools": ["hubspot"]},
+    "a3": {"kind": "step", "title": "Nurture until next signal", "w": 300, "h": 80, "tools": ["hubspot"]},
+    "a4": {"kind": "step", "title": "Owner replies personally", "w": 300, "h": 80, "tools": ["hubspot"]},
+    "a5": {"kind": "step", "title": "Suppress", "w": 300, "h": 80, "tools": ["hubspot"]},
+    "3B": {"kind": "step", "title": "HubSpot record", "sub": "Company by domain, contact, deal; outcome written back to the workflow", "tools": ["hubspot"]},
+    "3C": {"kind": "start", "title": "Weekly review", "sub": "Bounce, open, reply and positive reply rates by signal", "tools": ["n8n", "github"], "w": 300, "align": "bottom"}
+  },
+  "edges": [
+    ["1A", "1B"], ["1B", "1C"], ["1C", "1D"],
+    ["1D", "1E", "No"], ["1D", "sup", "Yes"],
+    ["1E", "1F"],
+    ["1F", "1G", "Pass"], ["1F", "dq", "Fail"],
+    ["1G", "2A"],
+    ["2A", "2B"],
+    ["2B", "2C", "Yes"], ["2B", "nc", "No"],
+    ["2C", "2D"],
+    ["2D", "2E"], ["2D", "2F"], ["2D", "drop"],
+    ["2E", "2G"], ["2F", "2G"],
+    ["2G", "3A"],
+    ["3A", "r1"], ["3A", "r2"], ["3A", "r3"], ["3A", "r4"], ["3A", "r5"],
+    ["r1", "a1"], ["r2", "a2"], ["r3", "a3"], ["r4", "a4"], ["r5", "a5"],
+    ["a1", "3B"], ["a2", "3B"], ["a3", "3B"], ["a4", "3B"], ["a5", "3B"],
+    ["3B", "3C"]
+  ],
+  "loop": {"from": "3C", "to": "1A", "label": "Weekly loop: results update the Context OS"}
+}

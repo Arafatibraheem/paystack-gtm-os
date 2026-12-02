@@ -2,6 +2,8 @@
 
 **Status: design v1, 2026-11-13. Work in progress; nothing here is live.**
 
+**Diagram:** [diagrams/paystack-gtm-system.svg](../../diagrams/paystack-gtm-system.svg) (spec: [paystack-gtm-system.json](../../diagrams/paystack-gtm-system.json)). Miro board: [Paystack GTM System](https://miro.com/app/board/uXjVEH-ifKg=/) (drawn 2026-12-02).
+
 Built from [context/icp/icp.md](../icp/icp.md), [personas.md](../icp/personas.md) and [signal-matrix.md](../icp/signal-matrix.md). Tool rules come from the playbooks in [knowledge-base/playbooks/](../../knowledge-base/playbooks/). **INFERRED** = a design choice the context files do not support; validate it. **OPEN** = a decision still to be made.
 
 ## Stack
