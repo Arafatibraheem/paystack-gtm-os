@@ -52,10 +52,10 @@ Catalog match: "Companies fundraising" ([workflow-anatomy.md](../../../knowledge
 | Paystack already in use | BuiltWith | "Find Technology Stack" |
 | Competitor screen | `W1 · CBN PSP list` (manual CSV, see section 2) | Lookup by normalised company name. Not an HTTP call: the Clay HTTP API calls JSON APIs and cannot scrape web pages (clay/expert.md) |
 | Pipeline and suppression | HubSpot | Native HubSpot lookup by domain: customer status, open deals, last-contacted date |
-
-**Not used in v1:** Africa: The Big Deal and The Condia funding tracker. They are web pages, not APIs, so Clay's HTTP API cannot read them. v2 option: Apify or the Clay Chrome extension into a separate source table, consolidated by domain (iron law 4: one table, one data source).
 | People | Clay "Find People" | Titles from section 2 |
 | Emails | Prospeo → Icypeas → LeadMagic → Findymail, then Bounceban | gtm-system.md step 7 |
+
+**Not used in v1:** Africa: The Big Deal and The Condia funding tracker. They are web pages, not APIs, so Clay's HTTP API cannot read them. v2 option: Apify or the Clay Chrome extension into a separate source table, consolidated by domain (iron law 4: one table, one data source).
 
 ## 4. Signals table [ENGINE]
 
@@ -111,7 +111,7 @@ Catalog match: "Companies fundraising" ([workflow-anatomy.md](../../../knowledge
 | Variable | Source field | Exists in branches |
 |---|---|---|
 | `{{first_name}}` | Clay "Find People" first name | A, B, C |
-| `{{company_name}}` | Clay "Enrich Company" name, cleaned (no "Ltd", "Limited", "Inc") | A, B, C |
+| `{{company_name}}` | Clay Find Companies name, cleaned (no "Ltd", "Limited", "Inc") | A, B, C |
 | `{{round_recency}}` | Signal 5 | A, B, C |
 | `{{round_type}}` | Signal 3 | A, B, C, only when not `unknown` |
 | `{{round_amount_usd}}` | Signal 4, formatted "$2,500,000" | A, B, C, only when `amount_disclosed` = true |
